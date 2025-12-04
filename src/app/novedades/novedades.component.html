@@ -1,0 +1,24 @@
+<div class="slider-wrapper">
+  <h2 class="section-title">🔥 Últimos Autos Destacados</h2>
+
+  <div class="slider-controls">
+    <button class="slider-btn" (click)="scrollLeft()">‹</button>
+    <button class="slider-btn" (click)="scrollRight()">›</button>
+  </div>
+
+  <div
+    class="slider"
+    #carousel
+     
+    (mouseenter)="pauseScroll()" 
+     (mouseleave)="resumeScroll()" 
+  >
+    <div class="card" *ngFor="let item of extendedNovedades">
+      <img [src]="item.image" alt="{{ item.title }}" />
+      <div class="card-body">
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.description }}</p>
+      </div>
+    </div>
+  </div>
+</div>

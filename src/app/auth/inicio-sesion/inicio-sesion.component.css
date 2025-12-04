@@ -1,0 +1,225 @@
+/* inicio-sesion.component.css */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 70vh;
+  padding: 20px;
+}
+
+.login-card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-title {
+  text-align: center;
+  color: #333;
+  margin-bottom: 30px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #555;
+}
+
+.form-control {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 16px;
+  transition: border-color 0.3s;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+}
+
+.form-control.is-invalid {
+  border-color: #e74c3c;
+}
+
+.invalid-feedback {
+  color: #e74c3c;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 12px;
+  background: #3498db;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-submit:hover:not([disabled]) {
+  background: #2980b9;
+}
+
+.btn-submit:disabled {
+  background: #95a5a6;
+  cursor: not-allowed;
+}
+
+.error-message {
+  background: #ffeaea;
+  color: #c0392b;
+  padding: 12px;
+  border-radius: 6px;
+  margin: 20px 0;
+  border-left: 4px solid #c0392b;
+}
+
+.loading-spinner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #3498db;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #3498db;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ENLACES DE LOGIN - CORREGIDO */
+.login-links {
+  margin-top: 20px;
+  text-align: center;
+  color: #666;
+  position: relative;
+  z-index: 10;
+}
+
+.login-links a {
+  color: #3498db;
+  text-decoration: none;
+  cursor: pointer;
+  pointer-events: auto;
+  position: relative;
+  z-index: 20;
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 3px;
+  transition: all 0.2s;
+}
+
+.login-links a:hover {
+  text-decoration: underline;
+  background-color: rgba(52, 152, 219, 0.05);
+}
+
+/* ESTILOS ESPECÍFICOS PARA EL ENLACE DE REGISTRO EN TU HTML */
+.text-center.mt-3 {
+  position: relative;
+  z-index: 10;
+}
+
+.text-center.mt-3 small {
+  display: block;
+  margin-bottom: 5px;
+}
+
+/* ESTO ES CRÍTICO - ASEGURA QUE EL ENLACE SEA CLICKEABLE */
+.text-center.mt-3 small a {
+  color: #3498db !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  position: relative !important;
+  z-index: 100 !important;
+  display: inline-block !important;
+  padding: 4px 8px !important;
+  margin-left: 5px !important;
+  font-weight: 600 !important;
+  border-radius: 4px !important;
+  transition: all 0.2s !important;
+}
+
+.text-center.mt-3 small a:hover {
+  text-decoration: underline !important;
+  color: #2980b9 !important;
+  background-color: rgba(52, 152, 219, 0.1) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* OVERRIDE PARA CUALQUIER ESTILO QUE BLOQUEE CLICS */
+.container a[routerLink] {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+/* ESTILO PARA EL FORMULARIO CON BOOTSTRAP */
+.container.mt-5 {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+  margin-top: 50px !important;
+}
+
+/* Asegurar que el botón tenga estilo consistente */
+.container .btn-primary {
+  background-color: #3498db;
+  border-color: #3498db;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.container .btn-primary:hover {
+  background-color: #2980b9;
+  border-color: #2980b9;
+}
+
+/* Estilos para inputs de Bootstrap */
+.container .form-control {
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.container .form-control:focus {
+  border-color: #3498db;
+  box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+}
+
+/* FIX PARA CUALQUIER SUPERPOSICIÓN */
+.container * {
+  position: relative;
+}
+
+/* DEBUG VISUAL (opcional - remueve después) */
+.text-center.mt-3 small a:active {
+  background-color: rgba(52, 152, 219, 0.2) !important;
+  transform: translateY(0) !important;
+}

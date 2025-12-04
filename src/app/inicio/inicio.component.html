@@ -1,0 +1,54 @@
+<!-- Cartel de bienvenida estilo premium -->
+<div class="welcome-banner">
+  <h1>👋 ¡Bienvenido a CipoCars!</h1>
+  <p>Tu concesionaria online de confianza. Explorá nuestras mejores ofertas y encontrá el vehículo perfecto para vos 🚗✨</p>
+</div>
+
+<!-- Contenedor general con fondo -->
+<div class="panes-container">
+  <!-- Tarjetas de autos generadas dinámicamente -->
+  <div class="pan-card" *ngFor="let auto of autos">
+    <img [src]="auto.imagen" alt="{{ auto.nombre }}">
+    <h3>{{ auto.nombre }}</h3>
+    <p>{{ auto.descripcion }}</p>
+    <span class="price">💰 {{ auto.precio }} ARS</span>
+    <button class="buy-button" (click)="agregarAlCarrito(auto)">Agregar al carrito</button>
+  </div>
+</div>
+
+<!-- Título opcional sobre el carrusel -->
+<h2>
+  🚗 Vehículos 🚙
+</h2>
+
+<!-- Carrusel -->
+<div class="carousel-wrapper">
+  <div id="autoCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="https://pngimg.com/uploads/peugeot/peugeot_PNG34662.png" class="d-block w-100" alt="Auto 1">
+      </div>
+      <div class="carousel-item">
+        <img
+          src="https://purepng.com/public/uploads/large/purepng.com-hyundai-genesis-carcarvehicletransporthyundai-961524667992scuol.png"
+          class="d-block w-100" alt="Auto 2">
+      </div>
+      <div class="carousel-item">
+        <img
+          src="https://national.com.py/wp-content/uploads/2021/07/h1.png"
+          class="d-block w-100" alt="Auto clásico">
+      </div>
+    </div>
+
+    <!-- Controles -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#autoCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Anterior</span>
+    </button>
+
+    <button class="carousel-control-next" type="button" data-bs-target="#autoCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Siguiente</span>
+    </button>
+  </div>
+</div>

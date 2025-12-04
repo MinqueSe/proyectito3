@@ -1,0 +1,23 @@
+<div *ngIf="favorito.length > 0; else noItems">
+  <h2>Tu Lista de Favoritos</h2>
+
+  <div class="card-container">
+    <div class="card" *ngFor="let producto of favorito">
+      <div class="card-body">
+        <h5 class="card-title">{{ producto.nombre }}</h5>
+        <p class="card-text">{{ producto.precio }} Soles peruanos</p>
+        <button class="btn-comprar" (click)="comprarProducto(producto)">Comprar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn-secundario" (click)="vaciarFavorito()">Vaciar favoritos</button>
+    <button class="btn-secundario" (click)="irAInicio()">Ir a Inicio</button>
+  </div>
+</div>
+
+<ng-template #noItems>
+  <p>No tienes productos en tu lista de favoritos.</p>
+  <button class="btn-secundario" (click)="irAInicio()">Ir a Inicio</button>
+</ng-template>

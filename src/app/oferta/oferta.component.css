@@ -1,0 +1,234 @@
+/* =========================
+   CONTENEDOR PRINCIPAL
+   ========================= */
+.oferta-container {
+  background-color: #7091df; /* mismo azul que Volkswagen */
+  padding: 40px 20px;
+  text-align: center;
+}
+
+/* =========================
+   TÍTULO DE SECCIÓN
+   ========================= */
+.section-title {
+  font-size: 2rem;
+  color: #0d47a1; /* color principal */
+  margin-bottom: 30px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* =========================
+   GRID DE AUTOS
+   ========================= */
+.autos-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+}
+
+/* =========================
+   TARJETA DE AUTO
+   ========================= */
+.auto-card {
+  background-color: hsl(222, 63%, 66%);
+  border: 3px solid #0057f9;
+  border-radius: 10px;
+  padding: 20px;
+  width: 260px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s, border-color 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.auto-card:hover {
+  transform: translateY(-5px);
+  border-color: #0d47a1;
+}
+
+.auto-card img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+/* =========================
+   NOMBRE Y DESCRIPCIÓN
+   ========================= */
+.auto-card h3 {
+  font-size: 1.2rem;
+  color: #000000;
+  margin: 10px 0 5px 0;
+}
+
+.auto-card p {
+  color: #000000;
+  font-size: 0.95rem;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+/* =========================
+   PRECIO
+   ========================= */
+.price {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #000000;
+  margin-bottom: 12px;
+}
+
+/* =========================
+   CARRUSEL DE IMÁGENES
+   ========================= */
+.carousel {
+  position: relative;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.carousel img {
+  border-radius: 8px;
+  width: 100%;
+}
+
+.carousel-controls {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+}
+
+.carousel-controls button {
+  background-color: rgba(13, 71, 161, 0.5);
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  padding: 4px 10px;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+}
+
+.carousel-controls button:hover {
+  background-color: rgba(13, 71, 161, 0.8);
+}
+
+/* =========================
+   BOTONES MEDIOS (CARRITO + FAVORITO)
+   ========================= */
+.middle-buttons {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 10px;
+  margin-bottom: 12px;
+}
+
+.cart-icon-button,
+.favorite-button {
+  background-color: transparent;
+  border: none;
+  font-size: 1.6rem;
+  cursor: pointer;
+  color: #0d47a1;
+  transition: color 0.3s;
+}
+
+.cart-icon-button:hover {
+  color: #002171;
+}
+
+.favorite-button:hover {
+  color: gold;
+}
+
+/* =========================
+   ESTRELLA DE VALORACIÓN
+   ========================= */
+.star {
+  --star-color: rgb(0, 0, 0);
+  position: relative;
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
+}
+
+.star .checkbox {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  z-index: 20;
+  cursor: pointer;
+}
+
+.star .svg-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.star .svg-outline,
+.star .svg-filled {
+  fill: var(--star-color);
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transition: all 0.3s ease;
+}
+
+.star .svg-filled {
+  opacity: 0;
+  transform: scale(0);
+}
+
+.star .checkbox:checked ~ .svg-container .svg-outline {
+  opacity: 0;
+}
+
+.star .checkbox:checked ~ .svg-container .svg-filled {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* =========================
+   BOTÓN COMPRAR
+   ========================= */
+.buy-button {
+  background-color: rgba(13, 71, 161, 0.1);
+  color: #0d47a1;
+  border: 1px solid rgba(13, 71, 161, 0.3);
+  padding: 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  width: 100%;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.buy-button:hover {
+  background-color: rgba(13, 71, 161, 0.2);
+  color: #002171;
+}
+
+/* =========================
+   BANNER PROMOCIONAL
+   ========================= */
+.promo-banner {
+  margin-top: 30px;
+  background-color: #cfd8dc;
+  padding: 15px;
+  border-radius: 8px;
+  font-weight: bold;
+  color: #0d47a1;
+}

@@ -1,0 +1,11 @@
+# Dependencies 
+/node_modules/ 
+ECHO est  activado.
+# Build 
+/dist/ 
+/.angular/ 
+ECHO est  activado.
+# System files 
+.DS_Store 
+Thumbs.db 
+{ 

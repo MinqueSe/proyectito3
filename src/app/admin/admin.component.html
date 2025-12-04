@@ -1,0 +1,107 @@
+<div class="container mt-4">
+
+  <h2 class="text-center mb-4">Panel de Administración</h2>
+
+  <!-- BOTÓN PARA CREAR NUEVO PRODUCTO -->
+  <div class="text-end mb-3">
+    <button class="btn btn-success" (click)="nuevoProducto()">
+      + Nuevo Producto
+    </button>
+  </div>
+
+  <!-- TABLA DE PRODUCTOS -->
+  <table class="table table-bordered table-striped text-center">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Imagen</th>
+        <th>Nombre</th>
+        <th>Descripción</th>
+        <th>Precio</th>
+        <th>Stock</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let p of productos">
+        <td>{{ p.id }}</td>
+
+        <td>
+          <img *ngIf="p.imagen"
+               [src]="'http://localhost/api_proyecto/public/uploads/' + p.imagen"
+               class="img-thumbnail"
+               style="width: 60px; height: 60px; object-fit: cover;">
+        </td>
+
+        <td>{{ p.nombre }}</td>
+        <td>{{ p.descripcion }}</td>
+        <td>${{ p.precio }}</td>
+        <td>{{ p.stock }}</td>
+
+        <td>
+
+          <button class="btn btn-primary btn-sm me-2" (click)="seleccionarProducto(p)">
+            Editar
+          </button>
+
+          <button class="btn btn-danger btn-sm" (click)="eliminar(p.id)">
+            Eliminar
+          </button>
+
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr class="my-4">
+
+  <!-- FORMULARIO DE CREACIÓN / EDICIÓN -->
+  <div class="card p-4 shadow">
+
+    <h4 class="mb-3 text-center">
+      {{ productoActual.id === 0 ? 'Crear Producto' : 'Editar Producto' }}
+    </h4>
+
+    <form (ngSubmit)="guardarProducto()" enctype="multipart/form-data">
+      
+      <div class="row">
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Nombre</label>
+          <input type="text" class="form-control" [(ngModel)]="productoActual.nombre" name="nombre" required>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Precio</label>
+          <input type="number" class="form-control" [(ngModel)]="productoActual.precio" name="precio" required>
+        </div>
+
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Descripción</label>
+        <textarea class="form-control" [(ngModel)]="productoActual.descripcion" name="descripcion" rows="3" required></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Stock</label>
+        <input type="number" class="form-control" [(ngModel)]="productoActual.stock" name="stock" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Imagen</label>
+        <input type="file" class="form-control" (change)="onFileSelected($event)" accept="image/*">
+      </div>
+
+      <div *ngIf="imagenPreview" class="text-center mb-3">
+        <img [src]="imagenPreview" class="img-fluid rounded shadow" style="max-height: 200px;">
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100">
+        {{ productoActual.id === 0 ? 'Crear Producto' : 'Actualizar Producto' }}
+      </button>
+    </form>
+
+  </div>
+</div>

@@ -1,0 +1,90 @@
+<div class="contacto-page">
+  <h2 class="titulo">Contáctanos</h2>
+
+  <div class="contacto-grid">
+    <!-- Información de la empresa -->
+    <div class="info">
+      <h3>Información de la empresa</h3>
+      <p>
+        <strong>Email:</strong><br />
+        <a href="mailto:miqueassegura&#64;gmail.com">miqueassegura&#64;gmail.com</a>
+      </p>
+      <p>
+        <strong>Teléfono:</strong><br />
+        <a href="tel:+542995112155">+54 299 511 2155</a>
+      </p>
+
+      <div class="mapa">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d3103.700741425811!2d-67.98533225642836!3d-38.93081699963551!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1ses-419!2sar!4v1761218721990!5m2!1ses-419!2sar"
+          width="100%"
+          height="250"
+          style="border:0;"
+          allowfullscreen
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </div>
+
+    <!-- Formulario -->
+    <div class="formulario">
+      <h3>Envíanos un mensaje</h3>
+
+      <form (ngSubmit)="enviarFormulario()" #contactoForm="ngForm">
+        <div class="form-group">
+          <label for="nombre">Nombre</label>
+          <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            [(ngModel)]="contacto.nombre"
+            placeholder="Tu nombre"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Correo electrónico</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            [(ngModel)]="contacto.email"
+            placeholder="tucorreo&#64;ejemplo.com"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="telefono">Número de teléfono</label>
+          <input
+            type="tel"
+            id="telefono"
+            name="telefono"
+            [(ngModel)]="contacto.telefono"
+            placeholder="+54..."
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="mensaje">Mensaje</label>
+          <textarea
+            id="mensaje"
+            name="mensaje"
+            [(ngModel)]="contacto.mensaje"
+            placeholder="Escribe tu mensaje aquí..."
+            rows="5"
+            required
+          ></textarea>
+        </div>
+
+        <button type="submit" [disabled]="!contactoForm.valid">Enviar mensaje</button>
+      </form>
+
+      <p *ngIf="enviado" class="mensaje-exito">
+        ✅ ¡Tu mensaje fue enviado con éxito!
+      </p>
+    </div>
+  </div>
+</div>

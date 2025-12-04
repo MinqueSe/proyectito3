@@ -1,0 +1,94 @@
+/* Contenedor principal */
+.container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* Título */
+h2 {
+  font-weight: 700;
+}
+
+/* Tabla */
+table {
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+table img {
+  border-radius: 5px;
+}
+
+.table-dark th {
+  background: #2b3035 !important;
+  color: #fff !important;
+}
+
+/* Botón "Nuevo Producto" */
+.btn-success {
+  padding: 10px 20px;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+.btn-success:hover {
+  transform: scale(1.05);
+}
+
+/* Botones de acciones */
+.btn-primary,
+.btn-danger {
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.btn-primary:hover,
+.btn-danger:hover {
+  transform: scale(1.1);
+}
+
+/* Card del formulario */
+.card {
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #ddd;
+}
+
+.card h4 {
+  font-weight: 600;
+}
+
+/* Inputs */
+input, textarea, select {
+  border-radius: 8px !important;
+}
+
+input:focus, textarea:focus {
+  border-color: #007bff !important;
+  box-shadow: 0 0 4px rgba(0, 123, 255, 0.5) !important;
+}
+
+/* Vista previa de imagen */
+img.img-fluid {
+  border-radius: 10px;
+  box-shadow: 0 0 10px #0002;
+}
+
+/* Botón final Crear/Actualizar */
+button[type="submit"] {
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: 0.2s;
+}
+
+button[type="submit"]:hover {
+  background: #0056b3 !important;
+  transform: scale(1.02);
+}

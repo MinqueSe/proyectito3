@@ -1,0 +1,51 @@
+<div class="oferta-container">
+  <h2 class="section-title">🚗 Autos en Oferta</h2>
+
+  <div class="autos-grid">
+    <div class="auto-card" *ngFor="let auto of autosEnOferta">
+      <div class="carousel">
+        <img [src]="auto.imagenes[auto.currentIndex || 0]" alt="{{ auto.nombre }}">
+        <div class="carousel-controls">
+          <button
+            (click)="auto.currentIndex = (auto.currentIndex > 0 ? auto.currentIndex - 1 : auto.imagenes.length - 1)">‹</button>
+          <button (click)="auto.currentIndex = (auto.currentIndex + 1) % auto.imagenes.length">›</button>
+        </div>
+      </div>
+
+      <h3>{{ auto.nombre }}</h3>
+      <p>{{ auto.descripcion }}</p>
+      <span class="price">💰 {{ auto.precio | number }} ARS</span>
+
+      <div class="middle-buttons">
+        <button class="cart-icon-button" (click)="agregarAlCarrito(auto)" title="Agregar al carrito">🛒</button>
+        <label title="Star" class="star">
+          <input id="star-checkbox" class="checkbox" type="checkbox" />
+          <div class="svg-container">
+            <svg xmlns="http://www.w3.org/2000/svg" class="svg-outline" viewBox="0 0 24 24">
+              <path d="M12 2.5L9.45 8.5L3 9.06L7.725 13.39L6.25 19.82L12 16.5L17.75 19.82L16.275 13.39L21 9.06L14.55 8.5L12 2.5ZM12 4.75L14 9.33L18.7 9.75L15 13.07L16.18 17.75L12 15.16L7.82 17.75L9 13.07L5.3 9.75L10 9.33L12 4.75Z"></path>
+            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" class="svg-filled" viewBox="0 0 24 24">
+              <path d="M12 2.5L9.45 8.5L3 9.06L7.725 13.39L6.25 19.82L12 16.5L17.75 19.82L16.275 13.39L21 9.06L14.55 8.5L12 2.5Z"></path>
+            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" height="100" width="100" class="svg-celebrate">
+              <circle r="2" cy="50" cx="50" class="particle"></circle>
+              <circle r="2" cy="50" cx="50" class="particle"></circle>
+              <circle r="2" cy="50" cx="50" class="particle"></circle>
+              <circle r="2" cy="50" cx="50" class="particle"></circle>
+              <circle r="2" cy="50" cx="50" class="particle"></circle>
+              <circle r="2" cy="50" cx="50" class="particle"></circle>
+              <circle r="2" cy="50" cx="50" class="particle"></circle>
+              <circle r="2" cy="50" cx="50" class="particle"></circle>
+            </svg>
+          </div>
+        </label>
+      </div>
+
+      <button class="buy-button" (click)="$event.preventDefault()">Comprar</button>
+    </div>
+  </div>
+
+  <div class="promo-banner">
+    <p>🎉 ¡Aprovechá las ofertas especiales en autos seleccionados!</p>
+  </div>
+</div>

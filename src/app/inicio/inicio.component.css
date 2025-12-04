@@ -1,0 +1,200 @@
+/* Fondo general con degradado azul oscuro */
+body {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Cartel de bienvenida */
+.welcome-banner {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  border: 2px solid #374151;
+  padding: 35px 25px;
+  width: 85%;
+  margin: 30px auto;
+  border-radius: 14px;
+  text-align: center;
+  color: #f3f4f6;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transform: translateY(-20px);
+  animation: fadeInDown 0.7s forwards;
+}
+
+.welcome-banner h1 {
+  margin: 0;
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 2px 6px rgba(59, 130, 246, 0.6);
+}
+
+.welcome-banner p {
+  margin-top: 12px;
+  font-size: 1.15rem;
+  color: #cbd5e1;
+}
+
+/* Contenedor de tarjetas */
+.panes-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 40px 20px;
+  background-color: transparent;
+}
+
+/* Estilos tarjetas */
+.pan-card {
+  background-color: #1f2937;
+  border: 2px solid #374151;
+  border-radius: 10px;
+  margin: 15px;
+  padding: 20px;
+  width: 280px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease-in-out, border-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.6s forwards;
+}
+
+.pan-card:nth-child(1) { animation-delay: 0.1s; }
+.pan-card:nth-child(2) { animation-delay: 0.2s; }
+.pan-card:nth-child(3) { animation-delay: 0.3s; }
+.pan-card:nth-child(4) { animation-delay: 0.4s; }
+.pan-card:nth-child(5) { animation-delay: 0.5s; }
+.pan-card:nth-child(6) { animation-delay: 0.6s; }
+
+.pan-card:hover {
+  transform: scale(1.05);
+  border-color: #3b82f6;
+  box-shadow: 0 12px 24px rgba(59, 130, 246, 0.5);
+}
+
+/* Contenido de cards */
+.pan-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.pan-card h3 {
+  font-size: 1.4rem;
+  color: #f3f4f6;
+  margin: 12px 0 8px;
+}
+
+.pan-card p {
+  font-size: 0.95rem;
+  color: #9ca3af;
+  margin-bottom: 12px;
+}
+
+.price {
+  font-size: 1.1rem;
+  color: #22c55e;
+  font-weight: bold;
+}
+
+.buy-button {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.buy-button:hover {
+  background-color: #2563eb;
+}
+
+/* Estilo del título */
+h2 {
+  font-size: 2rem;
+  margin: 40px 0 20px;
+  color: #f9fafb;
+  text-align: center;
+  font-family: 'Courier New', monospace;
+}
+
+/* Contenedor para el carrusel */
+.carousel-wrapper {
+  max-width: 680px;
+  margin: 0 auto 60px auto;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+  background-color: #1f2937;
+  opacity: 0;
+  animation: fadeIn 1s ease forwards 0.8s;
+}
+
+.carousel-inner img {
+  width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+  border-radius: 0;
+  transition: transform 0.5s ease;
+}
+
+/* Controles carrusel */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  filter: invert(1);
+  width: 40px;
+  height: 40px;
+  transition: transform 0.3s ease;
+}
+
+.carousel-control-prev-icon:hover,
+.carousel-control-next-icon:hover {
+  transform: scale(1.2);
+}
+
+/* Animaciones */
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInDown {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .welcome-banner {
+    width: 95%;
+    padding: 25px 15px;
+  }
+
+  .welcome-banner h1 {
+    font-size: 1.7rem;
+  }
+
+  .welcome-banner p {
+    font-size: 1rem;
+  }
+
+  .carousel-wrapper {
+    max-width: 95%;
+  }
+}
